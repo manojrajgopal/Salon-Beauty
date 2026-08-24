@@ -2,6 +2,9 @@ import type { MetadataRoute } from "next";
 import { site, allRoutes } from "@/lib/site";
 import { treatments, experts, blogPosts } from "@/lib/data";
 
+// Required for `output: "export"` — emit as a static file.
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.url;
   const staticRoutes = allRoutes.map((r) => ({
