@@ -1,0 +1,264 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   DESIGN TOKENS
+   Warm ivory / champagne / espresso luxury system.
+   Light is the primary editorial canvas; dark is the
+   cinematic / atmospheric counterpart used in hero + spa.
+   ============================================================ */
+:root {
+  --bg: 247 243 236; /* ivory */
+  --bg-elevated: 252 249 244;
+  --surface: 239 231 218; /* cream */
+  --fg: 32 25 20; /* espresso ink */
+  --muted: 107 93 78;
+  --subtle: 150 133 114;
+  --line: 32 25 20; /* used with low alpha */
+  --accent: 166 130 90; /* bronze */
+  --accent-soft: 203 183 158; /* nude */
+  --gold: 176 141 87;
+  --blush: 214 176 168;
+  --espresso: 32 25 20;
+}
+
+/* Dark / cinematic surfaces (applied via .theme-dark on a wrapper) */
+.theme-dark {
+  --bg: 21 17 14;
+  --bg-elevated: 30 24 20;
+  --surface: 38 30 25;
+  --fg: 240 232 220;
+  --muted: 176 160 142;
+  --subtle: 130 116 101;
+  --line: 240 232 220;
+  --accent: 197 162 118;
+  --accent-soft: 150 122 90;
+  --gold: 206 172 116;
+  --blush: 214 176 168;
+  --espresso: 240 232 220;
+}
+
+* {
+  border-color: rgb(var(--line) / 0.12);
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: auto; /* Lenis owns scrolling */
+}
+
+body {
+  background-color: rgb(var(--bg));
+  color: rgb(var(--fg));
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+  font-feature-settings: "ss01", "cv01";
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ============================================================
+   TYPOGRAPHY HELPERS
+   ============================================================ */
+.font-display {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.eyebrow {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: rgb(var(--accent));
+}
+.text-balance {
+  text-wrap: balance;
+}
+.text-pretty {
+  text-wrap: pretty;
+}
+
+/* Fluid display sizes */
+.display-hero {
+  font-size: clamp(3.2rem, 11vw, 12rem);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+.display-xl {
+  font-size: clamp(2.6rem, 7vw, 6.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+.display-lg {
+  font-size: clamp(2rem, 5vw, 4.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+.display-md {
+  font-size: clamp(1.6rem, 3.5vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+/* ============================================================
+   REVEAL / MASK PRIMITIVES (progressive enhancement)
+   Elements start hidden ONLY when JS-driven reveal is active.
+   ============================================================ */
+.reveal-line {
+  overflow: hidden;
+  display: block;
+}
+[data-reveal] {
+  will-change: transform, opacity;
+}
+
+/* ============================================================
+   CUSTOM CURSOR
+   ============================================================ */
+.cursor-none * {
+  cursor: none !important;
+}
+@media (hover: none), (pointer: coarse) {
+  .cursor-none * {
+    cursor: auto !important;
+  }
+}
+
+/* ============================================================
+   FILM GRAIN + TEXTURE
+   ============================================================ */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 8s steps(6) infinite;
+}
+
+/* Selection */
+::selection {
+  background: rgb(var(--accent) / 0.9);
+  color: rgb(var(--bg));
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--bg));
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--accent) / 0.5);
+  border-radius: 999px;
+}
+
+/* Focus states — accessible + on-brand */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Utility: hairline divider */
+.hairline {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgb(var(--line) / 0.2) 20%,
+    rgb(var(--line) / 0.2) 80%,
+    transparent
+  );
+}
+
+/* Animated underline link */
+.link-underline {
+  position: relative;
+}
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .grain::after {
+    display: none;
+  }
+}
+
+/* Form inputs */
+.booking-input,
+.form-input {
+  width: 100%;
+  background: transparent;
+  border: 1px solid rgb(var(--line) / 0.18);
+  border-radius: 2px;
+  padding: 0.85rem 1rem;
+  color: rgb(var(--fg));
+  font-size: 1rem;
+  transition: border-color 0.4s ease;
+}
+.booking-input::placeholder,
+.form-input::placeholder {
+  color: rgb(var(--subtle));
+}
+.booking-input:focus,
+.form-input:focus {
+  outline: none;
+  border-color: rgb(var(--accent));
+}
+
+/* Edge container */
+.edge {
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 5rem);
+}
+.edge-wide {
+  width: 100%;
+  padding-inline: clamp(1.25rem, 5vw, 5rem);
+}

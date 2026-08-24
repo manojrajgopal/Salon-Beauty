@@ -1,0 +1,163 @@
+import type { Membership, Package, Offer } from "@/lib/types";
+import { img } from "@/lib/images";
+
+export const memberships: Membership[] = [
+  {
+    id: "m-essence",
+    name: "Essence",
+    price: 90,
+    cadence: "month",
+    tagline: "The ritual, made routine.",
+    benefits: [
+      "One signature treatment monthly",
+      "10% on additional services",
+      "Priority booking window",
+      "Seasonal product gift",
+    ],
+  },
+  {
+    id: "m-atelier",
+    name: "Atelier",
+    price: 180,
+    cadence: "month",
+    tagline: "For those who live in the chair.",
+    benefits: [
+      "Two signature treatments monthly",
+      "18% on additional services",
+      "Complimentary gloss & finish",
+      "Dedicated stylist & concierge",
+      "Member-only events",
+    ],
+    featured: true,
+  },
+  {
+    id: "m-maison",
+    name: "Maison",
+    price: 1800,
+    cadence: "year",
+    tagline: "The house, entirely yours.",
+    benefits: [
+      "Unlimited signature services",
+      "25% on all add-ons & retail",
+      "Private suite access",
+      "Two guest passes per season",
+      "Annual bespoke skin plan",
+      "24h concierge line",
+    ],
+  },
+];
+
+export const packages: Package[] = [
+  {
+    id: "p-half-day",
+    slug: "half-day-escape",
+    name: "The Half-Day Escape",
+    category: "signature",
+    description: "A curated afternoon of restoration — for the body, the skin and the mind.",
+    includes: ["Signature massage", "Cellular glow facial", "Scalp ritual", "Lunch & tea service"],
+    duration: 240,
+    price: 560,
+    originalPrice: 670,
+    image: img("spa1", 1400),
+  },
+  {
+    id: "p-glow-up",
+    slug: "the-glow-edit",
+    name: "The Glow Edit",
+    category: "skin",
+    description: "A concentrated skin reset pairing diagnostics, resurfacing and light therapy.",
+    includes: ["Skin diagnostics", "Glow facial", "LED therapy", "Home-care prescription"],
+    duration: 120,
+    price: 290,
+    originalPrice: 340,
+    image: img("skin1", 1400),
+  },
+  {
+    id: "p-transformation",
+    slug: "hair-transformation",
+    name: "The Transformation",
+    category: "hair",
+    description: "A complete hair rebirth — colour, cut and gloss, composed as one.",
+    includes: ["Signature colour", "Precision cut", "Luminous gloss", "Styling lesson"],
+    duration: 240,
+    price: 520,
+    originalPrice: 595,
+    image: img("hair2", 1400),
+  },
+  {
+    id: "p-bridal-suite",
+    slug: "bridal-suite",
+    name: "The Bridal Suite",
+    category: "bridal",
+    description: "Everything from trial to veil, for you and your closest party.",
+    includes: ["Bridal trial", "Wedding-day hair & makeup", "Two party members", "Touch-up kit"],
+    duration: 360,
+    price: 1200,
+    image: img("bridal2", 1400),
+  },
+  {
+    id: "p-couples",
+    slug: "couples-retreat",
+    name: "Couples Retreat",
+    category: "spa",
+    description: "A shared suite, two therapists, and an hour outside of time.",
+    includes: ["Side-by-side massage", "Champagne service", "Private suite", "Warm stone add-on"],
+    duration: 120,
+    price: 480,
+    image: img("spa2", 1400),
+  },
+  {
+    id: "p-reset",
+    slug: "wellness-reset",
+    name: "The Wellness Reset",
+    category: "wellness",
+    description: "Breath, drainage and stillness — a nervous-system recalibration.",
+    includes: ["Breath & lymphatic therapy", "Scalp ritual", "Guided rest", "Herbal tonic"],
+    duration: 150,
+    price: 330,
+    image: img("spa4", 1400),
+  },
+];
+
+export const offers: Offer[] = [
+  {
+    id: "o-first",
+    title: "First Visit Ritual",
+    description: "Begin your story with us. Enjoy a complimentary skin diagnostic and 15% off your first signature treatment.",
+    discount: "15% off",
+    validUntil: "2026-12-31",
+    image: img("skin3", 1200),
+    tag: "New guests",
+  },
+  {
+    id: "o-midweek",
+    title: "Midweek Stillness",
+    description: "Tuesday through Thursday, our spa journeys are offered at a quieter rhythm — and a gentler price.",
+    discount: "20% off",
+    validUntil: "2026-10-31",
+    image: img("spa3", 1200),
+    tag: "Spa",
+  },
+  {
+    id: "o-duo",
+    title: "The Duo Invitation",
+    description: "Bring someone you love. Book any package for two and receive a shared bottle of champagne.",
+    discount: "Gift included",
+    validUntil: "2026-12-31",
+    image: img("spa2", 1200),
+    tag: "Together",
+  },
+  {
+    id: "o-season",
+    title: "Season of Light",
+    description: "Prepare for the season ahead with a colour and gloss composition, finished with a scalp ritual on us.",
+    discount: "Ritual free",
+    validUntil: "2026-09-30",
+    image: img("hair3", 1200),
+    tag: "Hair",
+  },
+];
+
+export function getPackage(slug: string): Package | undefined {
+  return packages.find((p) => p.slug === slug);
+}
